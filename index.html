@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HireReady</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script type="module" src="firebase.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, #eef4f7, #dbe9f4);
+    }
+
+    .left {
+      width: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 380px;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0d1b4c;
+    }
+
+    .form { display: none; }
+    .active { display: block; }
+
+    .input-group { margin-bottom: 20px; }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: #0d1b4c;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover { background: #2563eb; }
+
+    .google-btn {
+      background: white;
+      color: black;
+      border: 1px solid #ddd;
+    }
+
+    .switch-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .switch-text a {
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .right {
+      width: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right img { width: 75%; }
+
+  </style>
+</head>
+
+<body>
+
+<div class="left">
+  <div class="card">
+
+    <!-- LOGIN -->
+    <div id="loginForm" class="form active">
+      <h2>Login</h2>
+
+      <div class="input-group">
+        <input type="text" id="loginEmail" placeholder="Enter your email or mobile number">
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+      </div>
+
+      <div style="text-align:right; font-size:13px;">
+        <a onclick="showReset()">Forgot Password?</a>
+      </div>
+
+      <div id="resetSection" style="display:none; margin-top:15px;">
+        <input type="email" id="resetEmail"
+               placeholder="Enter your registered email"
+               style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;">
+        <button onclick="sendResetLink()"
+                style="margin-top:10px; background:#2563eb;">
+          Send Reset Link
+        </button>
+      </div>
+
+      <button onclick="loginUser()">Login</button>
+
+      <div class="switch-text">
+        Don't have an account?
+        <a onclick="showRegister()">Register</a>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" class="form">
+      <h2>Register</h2>
+
+      <div class="input-group">
+        <input type="text" id="regName" placeholder="Full Name">
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="regEmail" placeholder="Email">
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="regPassword" placeholder="Password">
+      </div>
+
+      <button onclick="registerUser()">Register</button>
+
+      <button class="google-btn" onclick="signInWithGoogle()">
+        Continue with Google
+      </button>
+
+      <div class="switch-text">
+        Already have an account?
+        <a onclick="showLogin()">Sign In</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="right">
+  <img src="https://illustrations.popsy.co/blue/work-from-home.svg">
+</div>
+
+<script>
+function showRegister() {
+  document.getElementById("loginForm").classList.remove("active");
+  document.getElementById("registerForm").classList.add("active");
+}
+
+function showLogin() {
+  document.getElementById("registerForm").classList.remove("active");
+  document.getElementById("loginForm").classList.add("active");
+}
+
+function showReset() {
+  document.getElementById("resetSection").style.display = "block";
+}
+
+function sendResetLink() {
+  const email = document.getElementById("resetEmail").value;
+  resetPassword(email);
+}
+</script>
+
+</body>
+</html>

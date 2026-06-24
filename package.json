@@ -1,0 +1,12 @@
+{
+  "name": "hireready-monorepo",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"cd hireready-web && npm run dev\" \"cd hireready-server && npm run dev\"",
+    "seed": "cd hireready-server && node scripts/seed.js",
+    "install:all": "cd hireready-web && npm install && cd ../hireready-server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
